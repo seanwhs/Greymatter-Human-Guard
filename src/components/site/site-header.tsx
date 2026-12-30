@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrainCircuit } from "lucide-react";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -44,20 +44,20 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           {clerkReady ? (
             <>
-              <SignedOut>
+              <Show when="signed-out">
                 <Button asChild variant="ghost" size="sm">
                   <SignInButton mode="modal">Sign in</SignInButton>
                 </Button>
                 <Button asChild size="sm">
                   <Link href="/sign-up">Get started</Link>
                 </Button>
-              </SignedOut>
-              <SignedIn>
+              </Show>
+              <Show when="signed-in">
                 <Button asChild size="sm" variant="outline">
                   <Link href="/dashboard">Open app</Link>
                 </Button>
                 <UserButton />
-              </SignedIn>
+              </Show>
             </>
           ) : (
             <>
